@@ -9,3 +9,6 @@ scikit-learn
 pandas
 plotly
 requests
+reportlab
+google-genai
+python-dotenv
