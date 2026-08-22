@@ -2,13 +2,6 @@ import os
 from dotenv import load_dotenv
 import streamlit as st
 
-# Load variables from .env file
-load_dotenv()
-
-# ============================================================
-# RESUME SCORING WEIGHTS
-# ============================================================
-
 TECH_WEIGHTS = {
     "similarity": 0.5,
     "skills": 0.3,
@@ -19,11 +12,6 @@ NON_TECH_WEIGHTS = {
     "similarity": 0.7,
     "skills": 0.3
 }
-
-
-# ============================================================
-# SKILL SET
-# ============================================================
 
 SKILL_SET = [
     "python",
@@ -43,24 +31,23 @@ SKILL_SET = [
 ]
 
 
-# ============================================================
-# GEMINI API KEY
-# ============================================================
+load_dotenv()
 
 def get_gemini_api_key():
-    # 1. Streamlit secrets (optional)
+   
     try:
-        key = st.secrets.get("gemini_api_key")
-        if key:
-            return key
+        # Try both possible ways
+        if "gemini_api_key" in st.secrets:
+            key = st.secrets["gemini_api_key"]
+            if key and str(key).strip():
+                return str(key).strip()
     except Exception:
         pass
 
-    # 2. Environment variables (from .env or system)
-    for var in ("GEMINI_API_KEY", "GOOGLE_API_KEY", "gemini_api_key"):
+    for var in ["GEMINI_API_KEY", "GOOGLE_API_KEY", "gemini_api_key"]:
         key = os.getenv(var)
-        if key:
-            return key
+        if key and key.strip():
+            return key.strip()
 
     return None
 
